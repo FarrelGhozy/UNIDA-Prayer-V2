@@ -196,3 +196,133 @@ body {
 :is(.dark) .glass-sheen::after {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 100%);
 }
+
+.glass-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(18, 59, 109, 0.16);
+  box-shadow: 
+    0 4px 16px rgba(18, 59, 109, 0.06),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  transition: all 0.2s ease;
+}
+
+:is(.dark) .glass-stepper {
+  background: rgba(22, 42, 62, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.18);
+}
+
+.glass-stepper-sm {
+  gap: 3px;
+  padding: 3px;
+  border-radius: 14px;
+}
+
+.stepper-btn {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  color: #1e3a5f;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.glass-stepper-sm .stepper-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+:is(.dark) .stepper-btn {
+  color: #cbd5e1;
+}
+
+.stepper-btn:hover:not(:disabled) {
+  background: rgba(18, 59, 109, 0.08);
+  color: #102a46;
+}
+
+:is(.dark) .stepper-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.stepper-btn:active:not(:disabled) {
+  transform: scale(0.92);
+  background: rgba(22, 131, 93, 0.16);
+  color: #16835D;
+}
+
+:is(.dark) .stepper-btn:active:not(:disabled) {
+  background: rgba(52, 211, 153, 0.2);
+  color: #34d399;
+}
+
+.stepper-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.stepper-value {
+  min-width: 52px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: #102a46;
+  background: linear-gradient(
+    145deg, 
+    rgba(255, 255, 255, 0.95) 0%, 
+    rgba(240, 246, 253, 0.85) 100%
+  );
+  border: 1px solid rgba(18, 59, 109, 0.15);
+  box-shadow: 
+    0 2px 8px rgba(18, 59, 109, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: all 0.2s ease;
+}
+
+.glass-stepper-sm .stepper-value {
+  min-width: 38px;
+  height: 28px;
+  padding: 0 4px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+:is(.dark) .stepper-value {
+  color: #f8fafc;
+  background: linear-gradient(
+    145deg, 
+    rgba(255, 255, 255, 0.14) 0%, 
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+

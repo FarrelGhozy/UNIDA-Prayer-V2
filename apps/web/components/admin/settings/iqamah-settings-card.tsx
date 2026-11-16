@@ -2,6 +2,7 @@
 
 import { Hourglass } from "lucide-react";
 import { ToggleSwitch } from "../../shared/toggle-switch";
+import { GlassStepper } from "../../shared/glass-stepper";
 
 export interface IqamahIntervals {
 	FAJR: number;
@@ -59,40 +60,28 @@ export function IqamahSettingsCard({
 							Durasi Jeda Iqomah per Waktu Shalat (Menit):
 						</span>
 
-						<div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+						<div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
 							{prayerKeys.map((key) => {
 								const info = PRAYER_LABELS[key];
 								return (
 									<div
 										key={key}
-										className="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-3 dark:border-white/10 dark:bg-slate-900/40"
+										className="flex flex-col items-center sm:items-start rounded-2xl border border-slate-200/90 bg-slate-50/70 p-2.5 sm:p-3 dark:border-white/10 dark:bg-slate-900/40"
 									>
-										<label
-											htmlFor={`iqamah-interval-${key}`}
-											className="block font-bold text-xs text-[#102A46] dark:text-slate-200 mb-1"
-										>
+										<span className="block font-bold text-xs text-[#102A46] dark:text-slate-200 mb-2 truncate max-w-full">
 											{info.name}
-										</label>
-										<div className="flex items-center gap-1.5">
-											<input
-												id={`iqamah-interval-${key}`}
-												type="number"
-												min={1}
-												max={60}
-												value={intervals[key] ?? 10}
-												onChange={(e) =>
-													onChangeInterval(
-														key,
-														Math.max(1, Math.min(60, Number.parseInt(e.target.value, 10) || 10)),
-													)
-												}
-												className="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-center font-mono text-sm font-bold text-[#172B43] focus:border-[#1D5FA7] focus:outline-none dark:border-white/15 dark:bg-slate-900/80 dark:text-white dark:focus:border-sky-400"
-											/>
-											<span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-												mnt
-											</span>
-										</div>
-										<span className="mt-1 block text-[10px] text-slate-400 dark:text-slate-500">
+										</span>
+										<GlassStepper
+											min={1}
+											max={60}
+											value={intervals[key] ?? 10}
+											onChange={(val) => onChangeInterval(key, val)}
+											unit="mnt"
+											size="sm"
+											className="w-full justify-between"
+											ariaLabel={`Jeda Iqomah ${info.name}`}
+										/>
+										<span className="mt-2 block text-[10px] text-slate-400 dark:text-slate-500">
 											{info.defaultHint}
 										</span>
 									</div>

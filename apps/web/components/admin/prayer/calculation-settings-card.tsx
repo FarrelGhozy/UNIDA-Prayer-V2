@@ -1,4 +1,5 @@
 import { Compass } from "lucide-react";
+import { GlassStepper } from "../../shared/glass-stepper";
 
 interface CalculationSettingsCardProps {
 	methodLabel: string;
@@ -57,32 +58,40 @@ export function CalculationSettingsCard({
 					</select>
 				</div>
 
-				<div>
-					<label className="block text-xs font-semibold text-[#102A46] mb-1 dark:text-slate-200">
+				<div className="flex flex-col p-3 rounded-2xl bg-slate-50/70 border border-slate-200/70 dark:bg-slate-900/40 dark:border-white/5">
+					<label className="block text-xs font-semibold text-[#102A46] mb-2 dark:text-slate-200">
 						Sudut Fajar / Subuh (derajat):
 					</label>
-					<input
-						type="number"
-						step="0.1"
-						value={fajrAngle}
-						onChange={(e) => onChangeFajrAngle(Number.parseFloat(e.target.value))}
-						className="w-full rounded-xl border border-slate-200/80 bg-white/80 px-3 py-2 text-xs text-[#172B43] focus:bg-white focus:border-[#1D5FA7] focus:outline-none dark:border-white/15 dark:bg-black/25 dark:text-white dark:focus:border-sky-400"
-					/>
-					<p className="mt-1 text-[11px] text-[#64748B] dark:text-slate-400">Kemenag RI: 20.0°</p>
+					<div className="flex items-center gap-3">
+						<GlassStepper
+							min={10}
+							max={25}
+							step={0.5}
+							value={fajrAngle}
+							onChange={onChangeFajrAngle}
+							unit="°"
+							ariaLabel="Sudut Fajar"
+						/>
+					</div>
+					<p className="mt-2 text-[11px] text-[#64748B] dark:text-slate-400">Kemenag RI: 20.0°</p>
 				</div>
 
-				<div>
-					<label className="block text-xs font-semibold text-[#102A46] mb-1 dark:text-slate-200">
+				<div className="flex flex-col p-3 rounded-2xl bg-slate-50/70 border border-slate-200/70 dark:bg-slate-900/40 dark:border-white/5">
+					<label className="block text-xs font-semibold text-[#102A46] mb-2 dark:text-slate-200">
 						Sudut Isya (derajat):
 					</label>
-					<input
-						type="number"
-						step="0.1"
-						value={ishaAngle}
-						onChange={(e) => onChangeIshaAngle(Number.parseFloat(e.target.value))}
-						className="w-full rounded-xl border border-slate-200/80 bg-white/80 px-3 py-2 text-xs text-[#172B43] focus:bg-white focus:border-[#1D5FA7] focus:outline-none dark:border-white/15 dark:bg-black/25 dark:text-white dark:focus:border-sky-400"
-					/>
-					<p className="mt-1 text-[11px] text-[#64748B] dark:text-slate-400">Kemenag RI: 18.0°</p>
+					<div className="flex items-center gap-3">
+						<GlassStepper
+							min={10}
+							max={25}
+							step={0.5}
+							value={ishaAngle}
+							onChange={onChangeIshaAngle}
+							unit="°"
+							ariaLabel="Sudut Isya"
+						/>
+					</div>
+					<p className="mt-2 text-[11px] text-[#64748B] dark:text-slate-400">Kemenag RI: 18.0°</p>
 				</div>
 			</div>
 		</div>

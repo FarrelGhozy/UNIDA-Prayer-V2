@@ -1,5 +1,6 @@
 import { Clock } from "lucide-react";
 import { ToggleSwitch } from "../../shared/toggle-switch";
+import { GlassStepper } from "../../shared/glass-stepper";
 
 interface ReminderSettingsCardProps {
 	reminderEnabled: boolean;
@@ -65,38 +66,38 @@ export function ReminderSettingsCard({
 				</div>
 
 				<div className="grid grid-cols-1 gap-4 pt-3 border-t border-slate-100 dark:border-white/5 sm:grid-cols-2">
-					<div>
-						<label className="block font-bold text-[#102A46] dark:text-slate-200 mb-1">
+					<div className="flex flex-col p-3 rounded-2xl bg-slate-50/70 border border-slate-200/70 dark:bg-slate-900/40 dark:border-white/5">
+						<label className="block font-bold text-xs text-[#102A46] dark:text-slate-200 mb-2">
 							Menit Pre-Reminder:
 						</label>
-						<input
-							type="number"
-							min={1}
-							max={30}
-							value={preReminderMinutes}
-							onChange={(e) =>
-								onChangePreMinutes(Number.parseInt(e.target.value, 10) || 3)
-							}
-							className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-[#172B43] focus:bg-white focus:border-[#1D5FA7] focus:outline-none dark:border-white/15 dark:bg-slate-900/60 dark:text-white dark:focus:bg-slate-900 dark:focus:border-sky-400"
-						/>
-						<span className="text-[10px] text-slate-600 font-medium dark:text-slate-400">Rentang: 1 - 30 menit sebelum adzan.</span>
+						<div className="flex items-center gap-3">
+							<GlassStepper
+								min={1}
+								max={60}
+								value={preReminderMinutes}
+								onChange={onChangePreMinutes}
+								unit="mnt"
+								ariaLabel="Menit Pre-Reminder"
+							/>
+						</div>
+						<span className="text-[10px] text-slate-600 font-medium dark:text-slate-400 mt-2">Rentang: 1 - 60 menit sebelum adzan.</span>
 					</div>
 
-					<div>
-						<label className="block font-bold text-[#102A46] dark:text-slate-200 mb-1">
+					<div className="flex flex-col p-3 rounded-2xl bg-slate-50/70 border border-slate-200/70 dark:bg-slate-900/40 dark:border-white/5">
+						<label className="block font-bold text-xs text-[#102A46] dark:text-slate-200 mb-2">
 							Toleransi Keterlambatan (Late Grace):
 						</label>
-						<input
-							type="number"
-							min={1}
-							max={60}
-							value={lateGraceMinutes}
-							onChange={(e) =>
-								onChangeLateGrace(Number.parseInt(e.target.value, 10) || 5)
-							}
-							className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-[#172B43] focus:bg-white focus:border-[#1D5FA7] focus:outline-none dark:border-white/15 dark:bg-slate-900/60 dark:text-white dark:focus:bg-slate-900 dark:focus:border-sky-400"
-						/>
-						<span className="text-[10px] text-slate-600 font-medium dark:text-slate-400">
+						<div className="flex items-center gap-3">
+							<GlassStepper
+								min={1}
+								max={100}
+								value={lateGraceMinutes}
+								onChange={onChangeLateGrace}
+								unit="mnt"
+								ariaLabel="Toleransi Keterlambatan"
+							/>
+						</div>
+						<span className="text-[10px] text-slate-600 font-medium dark:text-slate-400 mt-2">
 							Pesan yang tertunda melebihi menit ini otomatis ditandai <code className="dark:text-sky-300">EXPIRED</code> (tidak dikirim).
 						</span>
 					</div>

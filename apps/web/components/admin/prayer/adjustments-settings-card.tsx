@@ -1,4 +1,5 @@
 import { Sliders } from "lucide-react";
+import { GlassStepper } from "../../shared/glass-stepper";
 
 interface AdjustmentsSettingsCardProps {
 	adjFajr: number;
@@ -43,89 +44,105 @@ export function AdjustmentsSettingsCard({
 			</div>
 
 			<div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-				<div>
-					<label className="block text-xs font-semibold text-[#102A46] mb-1 dark:text-slate-200">Subuh:</label>
-					<input
-						type="number"
+				<div className="flex flex-col items-center sm:items-start p-2.5 rounded-2xl bg-slate-50/70 border border-slate-200/70 dark:bg-slate-900/40 dark:border-white/5">
+					<label className="block text-xs font-semibold text-[#102A46] mb-2 dark:text-slate-200">Subuh:</label>
+					<GlassStepper
 						min={-10}
 						max={10}
 						value={adjFajr}
-						onChange={(e) => onChangeAdjFajr(Number.parseInt(e.target.value, 10) || 0)}
-						className="w-full rounded-xl border border-slate-200/80 bg-white/80 px-3 py-2 text-xs text-center font-bold text-[#172B43] focus:bg-white focus:border-[#1D5FA7] focus:outline-none dark:border-white/15 dark:bg-black/25 dark:text-white dark:focus:border-sky-400"
+						onChange={onChangeAdjFajr}
+						unit="mnt"
+						showSign
+						size="sm"
+						ariaLabel="Koreksi Subuh"
 					/>
 				</div>
-				<div>
-					<label className="block text-xs font-semibold text-[#102A46] mb-1 dark:text-slate-200">Terbit:</label>
-					<input
-						type="number"
+				<div className="flex flex-col items-center sm:items-start p-2.5 rounded-2xl bg-slate-50/70 border border-slate-200/70 dark:bg-slate-900/40 dark:border-white/5">
+					<label className="block text-xs font-semibold text-[#102A46] mb-2 dark:text-slate-200">Terbit:</label>
+					<GlassStepper
 						min={-10}
 						max={10}
 						value={adjSunrise}
-						onChange={(e) => onChangeAdjSunrise(Number.parseInt(e.target.value, 10) || 0)}
-						className="w-full rounded-xl border border-slate-200/80 bg-white/80 px-3 py-2 text-xs text-center font-bold text-[#172B43] focus:bg-white focus:border-[#1D5FA7] focus:outline-none dark:border-white/15 dark:bg-black/25 dark:text-white dark:focus:border-sky-400"
+						onChange={onChangeAdjSunrise}
+						unit="mnt"
+						showSign
+						size="sm"
+						ariaLabel="Koreksi Terbit"
 					/>
 				</div>
-				<div>
-					<label className="block text-xs font-semibold text-[#102A46] mb-1 dark:text-slate-200">Dzuhur / Jumat:</label>
-					<input
-						type="number"
+				<div className="flex flex-col items-center sm:items-start p-2.5 rounded-2xl bg-slate-50/70 border border-slate-200/70 dark:bg-slate-900/40 dark:border-white/5">
+					<label className="block text-xs font-semibold text-[#102A46] mb-2 dark:text-slate-200">Dzuhur / Jumat:</label>
+					<GlassStepper
 						min={-10}
 						max={10}
 						value={adjDhuhr}
-						onChange={(e) => onChangeAdjDhuhr(Number.parseInt(e.target.value, 10) || 0)}
-						className="w-full rounded-xl border border-slate-200/80 bg-white/80 px-3 py-2 text-xs text-center font-bold text-[#172B43] focus:bg-white focus:border-[#1D5FA7] focus:outline-none dark:border-white/15 dark:bg-black/25 dark:text-white dark:focus:border-sky-400"
+						onChange={onChangeAdjDhuhr}
+						unit="mnt"
+						showSign
+						size="sm"
+						ariaLabel="Koreksi Dzuhur"
 					/>
 				</div>
-				<div>
-					<label className="block text-xs font-semibold text-[#102A46] mb-1 dark:text-slate-200">Ashar:</label>
-					<input
-						type="number"
+				<div className="flex flex-col items-center sm:items-start p-2.5 rounded-2xl bg-slate-50/70 border border-slate-200/70 dark:bg-slate-900/40 dark:border-white/5">
+					<label className="block text-xs font-semibold text-[#102A46] mb-2 dark:text-slate-200">Ashar:</label>
+					<GlassStepper
 						min={-10}
 						max={10}
 						value={adjAsr}
-						onChange={(e) => onChangeAdjAsr(Number.parseInt(e.target.value, 10) || 0)}
-						className="w-full rounded-xl border border-slate-200/80 bg-white/80 px-3 py-2 text-xs text-center font-bold text-[#172B43] focus:bg-white focus:border-[#1D5FA7] focus:outline-none dark:border-white/15 dark:bg-black/25 dark:text-white dark:focus:border-sky-400"
+						onChange={onChangeAdjAsr}
+						unit="mnt"
+						showSign
+						size="sm"
+						ariaLabel="Koreksi Ashar"
 					/>
 				</div>
-				<div>
-					<label className="block text-xs font-semibold text-[#102A46] mb-1 dark:text-slate-200">Maghrib:</label>
-					<input
-						type="number"
+				<div className="flex flex-col items-center sm:items-start p-2.5 rounded-2xl bg-slate-50/70 border border-slate-200/70 dark:bg-slate-900/40 dark:border-white/5">
+					<label className="block text-xs font-semibold text-[#102A46] mb-2 dark:text-slate-200">Maghrib:</label>
+					<GlassStepper
 						min={-10}
 						max={10}
 						value={adjMaghrib}
-						onChange={(e) => onChangeAdjMaghrib(Number.parseInt(e.target.value, 10) || 0)}
-						className="w-full rounded-xl border border-slate-200/80 bg-white/80 px-3 py-2 text-xs text-center font-bold text-[#172B43] focus:bg-white focus:border-[#1D5FA7] focus:outline-none dark:border-white/15 dark:bg-black/25 dark:text-white dark:focus:border-sky-400"
+						onChange={onChangeAdjMaghrib}
+						unit="mnt"
+						showSign
+						size="sm"
+						ariaLabel="Koreksi Maghrib"
 					/>
 				</div>
-				<div>
-					<label className="block text-xs font-semibold text-[#102A46] mb-1 dark:text-slate-200">Isya:</label>
-					<input
-						type="number"
+				<div className="flex flex-col items-center sm:items-start p-2.5 rounded-2xl bg-slate-50/70 border border-slate-200/70 dark:bg-slate-900/40 dark:border-white/5">
+					<label className="block text-xs font-semibold text-[#102A46] mb-2 dark:text-slate-200">Isya:</label>
+					<GlassStepper
 						min={-10}
 						max={10}
 						value={adjIsha}
-						onChange={(e) => onChangeAdjIsha(Number.parseInt(e.target.value, 10) || 0)}
-						className="w-full rounded-xl border border-slate-200/80 bg-white/80 px-3 py-2 text-xs text-center font-bold text-[#172B43] focus:bg-white focus:border-[#1D5FA7] focus:outline-none dark:border-white/15 dark:bg-black/25 dark:text-white dark:focus:border-sky-400"
+						onChange={onChangeAdjIsha}
+						unit="mnt"
+						showSign
+						size="sm"
+						ariaLabel="Koreksi Isya"
 					/>
 				</div>
 			</div>
 
-			<div className="border-t border-slate-200/60 pt-3 dark:border-white/10">
-				<label className="block text-xs font-semibold text-[#102A46] mb-1 dark:text-slate-200">
-					Penyesuaian Hari Hijriyah (-2 s/d +2 hari):
-				</label>
-				<input
-					type="number"
+			<div className="border-t border-slate-200/60 pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 dark:border-white/10">
+				<div>
+					<label className="block text-xs font-semibold text-[#102A46] mb-1 dark:text-slate-200">
+						Penyesuaian Hari Hijriyah (-2 s/d +2 hari):
+					</label>
+					<span className="text-[11px] text-[#64748B] dark:text-slate-400">
+						Digunakan untuk menyelaraskan tanggal hisab dengan hilal ru'yatul hilal lokal.
+					</span>
+				</div>
+				<GlassStepper
 					min={-2}
 					max={2}
 					value={hijriAdjustmentDays}
-					onChange={(e) => onChangeHijriDays(Number.parseInt(e.target.value, 10) || 0)}
-					className="w-24 rounded-xl border border-slate-200/80 bg-white/80 px-3 py-2 text-xs text-center font-bold text-[#172B43] focus:bg-white focus:border-[#1D5FA7] focus:outline-none dark:border-white/15 dark:bg-black/25 dark:text-white dark:focus:border-sky-400"
+					onChange={onChangeHijriDays}
+					unit="hari"
+					showSign
+					size="sm"
+					ariaLabel="Penyesuaian Hari Hijriyah"
 				/>
-				<span className="ml-2 text-[11px] text-[#64748B] dark:text-slate-400">
-					Digunakan untuk menyelaraskan tanggal hisab dengan hilal ru'yatul hilal lokal.
-				</span>
 			</div>
 		</div>
 	);
