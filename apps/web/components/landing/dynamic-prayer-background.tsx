@@ -27,31 +27,31 @@ const BACKGROUND_VARIANTS: BackgroundVariant[] = [
 	{
 		key: "SUBUH",
 		label: "Fajar / Subuh",
-		src: "/backgrounds/unida-subuh.jpg",
+		src: "/backgrounds/unida-subuh.webp",
 		alt: "Gedung Utama UNIDA Gontor - Waktu Subuh / Fajar",
 	},
 	{
 		key: "DZUHUR",
 		label: "Siang / Dzuhur",
-		src: "/backgrounds/unida-dzuhur.jpg",
+		src: "/backgrounds/unida-dzuhur.webp",
 		alt: "Gedung Utama UNIDA Gontor - Waktu Dzuhur / Siang",
 	},
 	{
 		key: "ASHAR",
 		label: "Sore / Ashar",
-		src: "/backgrounds/unida-ashar.jpg",
+		src: "/backgrounds/unida-ashar.webp",
 		alt: "Gedung Utama UNIDA Gontor - Waktu Ashar / Sore",
 	},
 	{
 		key: "MAGHRIB",
 		label: "Senja / Maghrib",
-		src: "/backgrounds/unida-maghrib.jpg",
+		src: "/backgrounds/unida-maghrib.webp",
 		alt: "Gedung Utama UNIDA Gontor - Waktu Maghrib / Senja",
 	},
 	{
 		key: "ISYA",
 		label: "Malam / Isya",
-		src: "/backgrounds/unida-isya.jpg",
+		src: "/backgrounds/unida-isya.webp",
 		alt: "Gedung Utama UNIDA Gontor - Waktu Isya / Malam",
 	},
 ];
@@ -190,7 +190,7 @@ export function DynamicPrayerBackground({
 							priority={variant.key === "DZUHUR" || isActive}
 							className="object-cover object-center scale-[1.02] transform-gpu filter brightness-[0.95] contrast-[1.02]"
 							sizes="100vw"
-							quality={85}
+							quality={70}
 						/>
 					</div>
 				);
